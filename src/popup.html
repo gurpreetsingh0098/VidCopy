@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="popup.css"><title>VidCopy settings</title></head>
+<body>
+  <h1>VidCopy</h1>
+  <p class="sub">Pause a video, click the Live Text icon, then draw a rectangle around the text. Only that cropped area is sent to the local OCR engines. The recognized text is shown and copied to your clipboard.</p>
+
+  <label>Copy format
+    <select id="copyMode">
+      <option value="normal">Keep original line breaks</option>
+      <option value="oneline">Single line</option>
+    </select>
+    <small>Normal mode preserves the OCR line breaks inside the selected region.</small>
+  </label>
+
+  <label>Recognition quality
+    <select id="accuracy">
+      <option value="fast">Fast — PP-OCR only</option>
+      <option value="best">Accurate — PP-OCR + Tesseract</option>
+    </select>
+    <small>Accurate mode runs both local engines against the selected crop. Non-English Tesseract languages automatically enable the second engine.</small>
+  </label>
+
+  <label>Total OCR operation timeout (seconds)
+    <input id="timeoutSeconds" type="number" min="10" max="600" step="5" value="120">
+    <small>Default: 120 seconds. Allowed range: 10–600 seconds.</small>
+  </label>
+
+  <label>OCR language code
+    <input id="language" type="text" value="eng" maxlength="24" spellcheck="false">
+    <small>English is bundled. Add another Tesseract language with <code>npm run add-lang -- hin</code>.</small>
+  </label>
+
+  <label class="row"><input type="checkbox" id="sparse">
+    <span>Sparse text mode <small>Useful for scattered labels, filenames and UI text.</small></span>
+  </label>
+
+  <button id="diag" type="button">Copy diagnostics</button>
+  <p class="hint">Diagnostics include the selected crop dimensions and OCR engine results. The full video frame is not sent to OCR.</p>
+  <p id="saved" class="saved">Saved</p>
+  <script src="popup.js"></script>
+</body>
+</html>

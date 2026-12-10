@@ -6,3 +6,4 @@ dist/
 *.onnx
 *.traineddata.gz
 vendor/onnxruntime/*.wasm
+vendor/models/dict.txt

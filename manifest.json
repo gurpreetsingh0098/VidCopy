@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "VidCopy — Select text from video",
+  "short_name": "VidCopy",
+  "version": "2.0.0",
+  "minimum_chrome_version": "117",
+  "description": "Pause a video, draw a rectangle around the text you want, then recognize and copy only that selected region using local OCR.",
+  "permissions": [
+    "offscreen",
+    "storage",
+    "clipboardWrite",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "region-geometry.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_title": "VidCopy settings",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'self'"
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "32": "assets/icon-32.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  }
+}

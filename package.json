@@ -1,0 +1,21 @@
+{
+  "name": "vidcopy-chrome-extension",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Region-first video OCR: select a visible rectangle, recognize only that crop locally, and copy the result.",
+  "scripts": {
+    "build": "node build.mjs",
+    "add-lang": "node scripts/add-language.mjs",
+    "test": "node --test tests/ocr-layout.test.cjs tests/runtime-regression.test.cjs tests/region-geometry.test.cjs",
+    "build:rust": "wasm-pack build rust-core --target web --release --out-dir pkg",
+    "test:rust": "cargo test --manifest-path rust-core/Cargo.toml"
+  },
+  "dependencies": {
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0",
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0"
+  }
+}
