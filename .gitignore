@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+# Large pretrained/runtime payloads are restored from the preserved source archive.
+*.onnx
+*.traineddata.gz
+vendor/onnxruntime/*.wasm
